@@ -2,6 +2,20 @@
 
 现行文档里，产品概念「域」已改称 **工作空间**。下面各版本仍按当时的叫法记录。
 
+> 自 v3.1.29 起 npm 包名从 `@fgbg/*` 迁到 `@xhff/*`；v3.1.28 及更早条目中的 `@fgbg` 命令仅作历史记录。
+
+## v3.1.29
+
+### 修复
+- **发布不再收拢 mermaid / markmap 展开态**：发布后代码块源码区保持展开（放大预览 / markmap 节点折叠同理）；根因是发布后把服务端正文喂回编辑器 React 态，触发编辑器重新初始化
+
+### 迁移
+- npm 包迁到新账号 scope：`@fgbg/mdocs` → `@xhff/mdocs`、`@fgbg/lobe-editor` → `@xhff/lobe-editor`。`mdocs update` 改为拉取 `@xhff/mdocs`
+- 旧的 `@fgbg/*` 包不再更新；已安装用户请执行一次 `npm i -g @xhff/mdocs@3.1.29`，之后 `mdocs update` 正常（此前版本里的 `mdocs update` 仍指向旧包名）
+- README / 安装手册的包名与命令同步更新
+
+升级：`mdocs update` 或 `npm i -g @xhff/mdocs@3.1.29`；服务器亦可 pack 覆盖。
+
 ## v3.1.28
 
 ### 修复

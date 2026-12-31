@@ -8,7 +8,7 @@
 ## 快速安装（推荐）
 
 ```bash
-npm install -g @fgbg/mdocs
+npm install -g @xhff/mdocs
 ```
 
 安装完成后，直接运行：
@@ -22,7 +22,7 @@ mdocs
 也可以临时体验：
 
 ```bash
-npx @fgbg/mdocs
+npx @xhff/mdocs
 ```
 
 ## 从源码构建（开发模式）
@@ -123,7 +123,7 @@ free -h
 上次安装被 `Killed` 或报 `ENOTEMPTY` 时必做：
 
 ```bash
-rm -rf /usr/lib/node_modules/@fgbg
+rm -rf /usr/lib/node_modules/@xhff
 npm cache clean --force
 ```
 
@@ -132,7 +132,7 @@ npm cache clean --force
 优先走官方 registry（国内镜像可能尚未同步新版本）：
 
 ```bash
-NODE_OPTIONS="--max-old-space-size=512" npm install -g @fgbg/mdocs@latest \
+NODE_OPTIONS="--max-old-space-size=512" npm install -g @xhff/mdocs@latest \
   --registry=https://registry.npmjs.org/ \
   --legacy-peer-deps \
   --no-audit \
@@ -148,7 +148,7 @@ NODE_OPTIONS="--max-old-space-size=512" npm install -g @fgbg/mdocs@latest \
 
 ```bash
 # 本机
-npm pack @fgbg/mdocs@latest --registry=https://registry.npmjs.org/
+npm pack @xhff/mdocs@latest --registry=https://registry.npmjs.org/
 # 得到 fgbg-mdocs-x.y.z.tgz，scp 到服务器后：
 NODE_OPTIONS="--max-old-space-size=512" npm install -g ./fgbg-mdocs-*.tgz \
   --legacy-peer-deps \
@@ -180,7 +180,7 @@ npm install typebox@1.1.38 --no-audit --no-fund
 | 现象 | 原因 | 处理 |
 |------|------|------|
 | 安装过程 `Killed` | OOM | 加 Swap，限制 `--maxsockets=1` |
-| `ENOTEMPTY` rename `@fgbg/mdocs` | 上次半残目录 | `rm -rf /usr/lib/node_modules/@fgbg` 后重装 |
+| `ENOTEMPTY` rename `@xhff/mdocs` | 上次半残目录 | `rm -rf /usr/lib/node_modules/@xhff` 后重装 |
 | `ETARGET` / No matching version | 镜像未同步 | `--registry=https://registry.npmjs.org/` 或改用 tgz |
 | `mdocs: command not found` | 用了非 `-g` 安装 | 用全局安装，或软链 `node_modules/.bin/mdocs` |
 
@@ -194,13 +194,13 @@ npm install typebox@1.1.38 --no-audit --no-fund
 mdocs update
 ```
 
-该命令写死从淘宝镜像 [`https://registry.npmmirror.com`](https://registry.npmmirror.com) 拉取最新 `@fgbg/mdocs`，**保留现有 `node_modules`**，再用 `npm install` 做差量依赖同步；仅当 `better-sqlite3` 等原生绑定加载失败时才 `npm rebuild`（正常升级不会每次重编）。升级后重启服务即可。
+该命令写死从淘宝镜像 [`https://registry.npmmirror.com`](https://registry.npmmirror.com) 拉取最新 `@xhff/mdocs`，**保留现有 `node_modules`**，再用 `npm install` 做差量依赖同步；仅当 `better-sqlite3` 等原生绑定加载失败时才 `npm rebuild`（正常升级不会每次重编）。升级后重启服务即可。
 
 若启动报 `Could not locate the bindings file`（`better-sqlite3`），在包目录重建即可：
 
 ```bash
 cd "$(dirname "$(dirname "$(readlink -f "$(which mdocs)")")")"
-# 常见路径：/usr/lib/node_modules/@fgbg/mdocs
+# 常见路径：/usr/lib/node_modules/@xhff/mdocs
 npm rebuild better-sqlite3
 ```
 
@@ -209,7 +209,7 @@ npm rebuild better-sqlite3
 ### 备选：重新全局安装
 
 ```bash
-npm install -g @fgbg/mdocs@latest --registry=https://registry.npmjs.org/
+npm install -g @xhff/mdocs@latest --registry=https://registry.npmjs.org/
 ```
 
 小服务器若遇半残目录或 OOM，仍按上面「清半残目录 + 限制并发」步骤执行。
