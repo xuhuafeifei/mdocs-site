@@ -4,6 +4,13 @@
 
 > 自 v3.1.29 起 npm 包名从 `@fgbg/*` 迁到 `@xhff/*`；v3.1.28 及更早条目中的 `@fgbg` 命令仅作历史记录。
 
+## v3.1.30
+
+### 修复
+- **升级后加载旧页面 / module MIME 报错**：npm 包内文件 mtime 被固定成 1985，HTML 默认 ETag（size+mtime）在换版后字节数相同时发生碰撞 → 浏览器 304 继续用旧 index.html → 引用的旧 chunk 已被删除。HTML 的 ETag 改为内容 hash
+
+升级：`mdocs update` 或 `npm i -g @xhff/mdocs@3.1.30`；服务器亦可 pack 覆盖。
+
 ## v3.1.29
 
 ### 修复
