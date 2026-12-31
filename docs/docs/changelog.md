@@ -4,6 +4,13 @@
 
 > 自 v3.1.29 起 npm 包名从 `@fgbg/*` 迁到 `@xhff/*`；v3.1.28 及更早条目中的 `@fgbg` 命令仅作历史记录。
 
+## v3.1.32
+
+### 修复
+- 编辑器依赖升到 `@xhff/lobe-editor@1.0.0-fork.48`（内置图片下载 / 在浏览器打开 patch）：pnpm patch 只在本地 dev 生效，服务器 `npm install` 拿不到；现在打进包内
+
+升级：`mdocs update` 或 `npm i -g @xhff/mdocs@3.1.32`；服务器亦可 pack 覆盖。
+
 ## v3.1.31
 
 ### 修复
